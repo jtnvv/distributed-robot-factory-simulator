@@ -1,0 +1,50 @@
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    network_mode: host
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  persistence:
+    build:
+      context: .
+      target: persistence
+    image: robotsim-persistence
+    network_mode: host
+    volumes:
+      - ./data:/data
+
+  simulation:
+    build:
+      context: .
+      target: simulation
+    image: robotsim-simulation
+    network_mode: host
+    depends_on:
+      kafka:
+        condition: service_healthy
+      persistence:
+        condition: service_started
+
+  gui:
+    build:
+      context: .
+      target: gui
+    image: robotsim-gui
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-}
+      - XDG_RUNTIME_DIR=/tmp
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    depends_on:
+      kafka:
+        condition: service_healthy
+      persistence:
+        condition: service_started
+      simulation:
+        condition: service_started

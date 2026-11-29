@@ -1,0 +1,6 @@
+.git
+bin
+doc
+data
+**/target
+libs/jgrapht
