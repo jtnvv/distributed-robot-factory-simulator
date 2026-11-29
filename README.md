@@ -1,3 +1,7 @@
+Students:
+- Jonathan David VELOSA LOZANO
+- Daniel Felipe PEREZ CHAPARRO
+
 # Robotic Factory Simulator
 
 Four components, all on `localhost`:
