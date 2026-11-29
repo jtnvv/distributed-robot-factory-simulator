@@ -11,6 +11,22 @@ Four components, all on `localhost`:
 
 These ports must be free.
 
+## Project structure
+
+```
+.
+├── src/fr/tp/inf112/projects/robotsim/
+│   ├── app/          # GUI and persistence server
+│   └── model/        # Factory model (motion, path, shapes)
+├── fr.tp.slr201.projects.robotsim.service.simulation/   # Spring Boot simulation service (Maven)
+├── libs/             # Jars: canvas viewer, JGraphT, Jackson, Kafka client
+├── config/           # Logging config and Eclipse launch file
+├── doc/              # Javadoc
+├── data/             # Saved factory models
+├── Dockerfile
+└── docker-compose.yml
+```
+
 ## Option 1: Docker Compose
 
 ### Requirements
@@ -86,7 +102,7 @@ Start each step in its own terminal, in this order.
    java -Djava.util.logging.config.file=config/logging.properties -cp "bin:libs/*:libs/jgrapht/lib/*:libs/jackson/*:libs/kafka/*" fr.tp.inf112.projects.robotsim.app.SimulatorApplication
    ```
 
-You can also start the GUI from Eclipse: import the project, then run `config/SimulatorApplication.launch`.
+To use Eclipse, import the project, add the jars from `libs/` to the build path, and run it.
 
 ## Use
 
